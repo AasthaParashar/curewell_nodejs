@@ -1,21 +1,42 @@
 const Surgery = require("../models/Surgery");
+
 exports.addSurgery = async (req, res) => {
-  const s = new Surgery(req.body);
-  await s.save();
-  res.json(s);
+  try {
+    const surgery = new Surgery(req.body);
+    await surgery.save();
+    res.status(201).json(surgery);
+  } catch (err) {
+    res.status(500).json({ message: err.message });
+  }
 };
 
 exports.getSurgeries = async (req, res) => {
-  const s = await Surgery.find().populate("doctorId");
-  res.json(s);
+  try {
+    const surgeries = await Surgery.find().populate("doctorId");
+    res.status(200).json(surgeries);
+  } catch (err) {
+    res.status(500).json({ message: err.message });
+  }
 };
 
 exports.deleteSurgery = async (req, res) => {
-  await Surgery.findByIdAndDelete(req.params.id);
-  res.json({ message: "Deleted" });
+  try {
+    await Surgery.findByIdAndDelete(req.params.id);
+    res.status(200).json({ message: "Deleted successfully" });
+  } catch (err) {
+    res.status(500).json({ message: err.message });
+  }
 };
 
 exports.updateSurgery = async (req, res) => {
-  const updated = await Surgery.findByIdAndUpdate(req.params.id, req.body, { new: true });
-  res.json(updated);
+  try {
+    const updated = await Surgery.findByIdAndUpdate(
+      req.params.id,
+      req.body,
+      { new: true }
+    );
+    res.status(200).json(updated);
+  } catch (err) {
+    res.status(500).json({ message: err.message });
+  }
 };

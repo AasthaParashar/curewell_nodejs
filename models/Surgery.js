@@ -4,11 +4,12 @@ const surgerySchema = new mongoose.Schema({
   doctorId: {
     type: mongoose.Schema.Types.ObjectId,
     ref: "Doctor",
+    required: true,
   },
-  surgeryDate: String,
-  startTime: String,
-  endTime: String,
-  surgeryCategory: String,
+  surgeryDate: { type: String, required: true },
+  startTime: { type: String, required: true },
+  endTime: { type: String, required: true },
+  surgeryCategory: { type: String, required: true },
 });
 
 module.exports = mongoose.model("Surgery", surgerySchema);
